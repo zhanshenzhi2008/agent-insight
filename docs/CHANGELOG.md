@@ -32,7 +32,7 @@
 - **2026-07-19 已完成**：添加 `.github/workflows/gitleaks.yml` + `.gitleaks.toml`，每次 push / PR 自动扫描
 - **待办（用户亲自执行）**：
   1. 在云端服务器轮换 MySQL root 密码：`ALTER USER 'root'@'%' IDENTIFIED BY '<新密码>';`
-  2. 执行 `bash scripts/clean-secret-history.sh` 清理 git 历史 + force-push
+  2. 先 `bash scripts/clean-secret-history.sh` 预览（默认 dry-run，只读），确认后加 `--apply` 改写历史；force-push 前需手动输入仓库名确认，回滚 bundle 存于 `~/.agent-insight-backups/`。依赖 `git-filter-repo`
   3. 通知团队所有协作者：`git pull --rebase` 不再适用，必须 `rm -rf agent-insight && git clone ...`
 
 ### 经验教训（写入 AGENTS.md §6.4）
