@@ -91,12 +91,13 @@ services:
       - db-net
       - proxy
 
+# Compose V2：driver + name 强制同名，不用 external
 networks:
-  # 项目内部网络：前端经此网络访问后端，后端经此网络访问数据库。
+  # 与公用数据库同名网：前端经此访问后端，后端经此访问数据库。
   db-net:
+    driver: bridge
     name: db-net
-    external: true
   # Traefik 代理网络：方案 A 中只有前端加入，后端不会被 Traefik 发现。
   proxy:
+    driver: bridge
     name: proxy
-    external: true

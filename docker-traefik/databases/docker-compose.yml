@@ -89,16 +89,31 @@ services:
   # ---------------------------------------------------------------------------
   # Redis 服务（查询结果缓存）
   # ---------------------------------------------------------------------------
+  # 【人工操作 · 首次启动前 · CD/AI 不代做】
+  #   mkdir -p ./redis/config ./redis/data/acl
+  #   # 可参考 ~/.cursor/skills/deploy/references/databases/redis/config/redis.conf
+  #   touch ./redis/data/acl/users.acl
+  #   sudo chown -R 999:999 ./redis/data
   redis:
     image: redis:8.8.0-alpine
     container_name: redis
     restart: unless-stopped
-    command: redis-server --appendonly yes
+    command:
+      [
+        "redis-server",
+        "/usr/local/etc/redis/redis.conf",
+        "--aclfile",
+        "/data/acl/users.acl",
+        "--appendonly",
+        "yes",
+      ]
     ports:
       - "6379:6379"
     volumes:
+      - ./redis/config/redis.conf:/usr/local/etc/redis/redis.conf:ro
       - ./redis/data:/data
     healthcheck:
+      # 若 users.acl 启用了需密码的 default 用户，请改为带 -a 的检查（密码勿进 git）
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
       timeout: 3s
@@ -149,11 +164,10 @@ services:
       - db-net
 
 # -----------------------------------------------------------------------------
-# 网络
+# 网络（Compose V2：driver + name 强制同名，不用 external）
+# 业务 compose 同样写 name: db-net 即可共用
 # -----------------------------------------------------------------------------
-# 创建 external 网络供应用项目连接
-# 应用项目通过 external 方式引用此网络名
 networks:
   db-net:
-    external: true
+    driver: bridge
     name: db-net

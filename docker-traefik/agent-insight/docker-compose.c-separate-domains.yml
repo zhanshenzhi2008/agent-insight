@@ -66,10 +66,11 @@ services:
       - db-net
       - proxy
 
+# Compose V2：driver + name 强制同名，不用 external
 networks:
   db-net:
+    driver: bridge
     name: db-net
-    external: true
   proxy:
+    driver: bridge
     name: proxy
-    external: true

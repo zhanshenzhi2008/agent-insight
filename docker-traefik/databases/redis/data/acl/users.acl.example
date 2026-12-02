@@ -1,0 +1,5 @@
+# 复制为 users.acl 后由运维填写（勿把真实 ACL 提交 git）
+# 空文件也可先 touch；有密码需求时再写 user 规则
+#
+# 示例（占位，勿原样用于生产）：
+# user default on >change_me_to_redis_password ~* &* +@all
