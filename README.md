@@ -85,7 +85,7 @@ npm install
 npm run dev
 ```
 
-服务端口：`9280`
+本机开发端口：前端 `3400`，后端 `8480`。Docker Compose 仍映射后端 `9280`。
 
 ---
 

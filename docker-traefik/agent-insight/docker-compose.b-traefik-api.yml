@@ -34,6 +34,7 @@ services:
       DOMAIN: "${DOMAIN:-}"
       INSIGHT_LOG_ROOT: /app/project/data
       INSIGHT_SCRIPT_ROOT: /app/project/data/system/agt
+      SERVER_PORT: 9280
     volumes:
       - ${DATA_ROOT:-/opt/project/agent-insight/data}:/app/project/data
     networks:

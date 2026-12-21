@@ -130,6 +130,7 @@ services:
     ports:
       - "${SERVER_PORT:-9280}:9280"
     environment:
+      SERVER_PORT: 9280
       # MySQL 配置
       # 主链路连接串由 MYSQL_URL 承载（数据库 + 字符集 + SSL + TZ 全部内嵌）
       # MYSQL_USERNAME / MYSQL_PASSWORD 仍保留作容器初始化参数（上文 mysql 服务环境变量需匹配）

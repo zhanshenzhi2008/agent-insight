@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
  * E2E Test: Datasource & TableConfig — covers the regressions reported on 2026-07-06:
  *   - 测试连接 / 从数据库导入表 按钮点击后用户能感知到结果
  *
- * 前置条件：后端运行在 localhost:9280，MongoDB 已初始化 log_llm_* collection，
+ * 前置条件：后端运行在 localhost:8480，MongoDB 已初始化 log_llm_* collection，
  *           一个名为 "local-llm_agent" 的 MONGODB 数据源已配置。
  *
  * 注意：这些测试依赖完整的后端 + MongoDB + MySQL 环境，CI 中不满足，

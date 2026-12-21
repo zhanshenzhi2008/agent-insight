@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
  * E2E Test: Request Search Flow
  * 覆盖 TC-F1 系列
  *
- * 前置条件：后端运行在 localhost:9280，前端 dev server 在 localhost:9281
+ * 前置条件：后端运行在 localhost:8480，前端 dev server 在 localhost:3400
  * 使用 Mock 响应，不依赖真实数据库
  */
 test.describe('请求检索 (TC-F1)', () => {

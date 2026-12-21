@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
  * E2E Test: Trace Analysis Flow
  * 覆盖 TC-F3 系列
  *
- * 前置条件：后端运行在 localhost:9280
+ * 前置条件：后端运行在 localhost:8480
  *
  * 包含两类用例：
  * - 不依赖真实数据的鲁棒性用例（无后端也能跑）

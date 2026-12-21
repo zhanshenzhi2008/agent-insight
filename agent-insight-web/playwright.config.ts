@@ -8,7 +8,7 @@ export default defineConfig({
   workers: 1,
   reporter: [['html'], ['list']],
   use: {
-    baseURL: 'http://localhost:3010',
+    baseURL: 'http://localhost:3400',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
@@ -19,9 +19,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    // Playwright 自动启动 dev server，端口由 vite.config.ts 决定（3010）
+    // Playwright 自动启动 dev server，端口由 vite.config.ts 决定（3400）
     command: 'npm run dev',
-    url: 'http://localhost:3010',
+    url: 'http://localhost:3400',
     reuseExistingServer: true,
     timeout: 120 * 1000,
   },

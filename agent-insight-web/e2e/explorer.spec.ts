@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
  * E2E Test: Data Explorer Flow
  * 覆盖 TC-EX 系列，重点验证 explorerApi baseURL 修复（explorerHttp/v1/explorer → api/v1/explorer）
  *
- * 前置条件：后端运行在 localhost:9280，MongoDB 可用
+ * 前置条件：后端运行在 localhost:8480，MongoDB 可用
  */
 test.describe('数据浏览器 (TC-EX)', () => {
 

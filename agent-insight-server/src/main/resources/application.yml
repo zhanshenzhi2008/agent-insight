@@ -1,5 +1,5 @@
 server:
-  port: 9280
+  port: ${SERVER_PORT:8480}
   tomcat:
     connection-timeout: 600000
 
