@@ -175,7 +175,7 @@ services:
       - db-net
 
   # ---------------------------------------------------------------------------
-  # 前端服务（React + Vite，端口 3400）
+  # 前端服务（容器内 Nginx 听 80；本机访问 3400）
   # ---------------------------------------------------------------------------
   agent-insight-frontend:
     #image: ghcr.io/${GITHUB_REPOSITORY_OWNER}/agent-insight-frontend:latest
@@ -190,7 +190,7 @@ services:
     mem_reservation: ${FE_MEM_RESERVATION:-32m}
     cpus: ${FE_CPUS:-0.25}
     ports:
-      - "${WEB_PORT:-3400}:3400"
+      - "${WEB_PORT:-3400}:80"
     depends_on:
       - agent-insight-backend
     networks:

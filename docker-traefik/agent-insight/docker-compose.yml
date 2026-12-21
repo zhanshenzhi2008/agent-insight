@@ -2,7 +2,7 @@
 # Agent Insight — Traefik 部署版 docker-compose.yml（方案 A，推荐）
 # =============================================================================
 # 方案 A 的流量路径：
-#   浏览器 → Traefik:443 → agent-insight-frontend:3400
+#   浏览器 → Traefik:443 → agent-insight-frontend:80
 #                         └→ Nginx /api/* → agent-insight-backend:8480
 #
 # 前置条件：
@@ -70,18 +70,18 @@ services:
     mem_reservation: ${FE_MEM_RESERVATION:-32m}
     cpus: ${FE_CPUS:-0.25}
     expose:
-      - "3400"
+      - "80"
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.agent-insight-frontend.rule=Host(`${DOMAIN:?Set DOMAIN in .env}`)"
       - "traefik.http.routers.agent-insight-frontend.entrypoints=websecure"
       - "traefik.http.routers.agent-insight-frontend.tls.certresolver=letsencrypt"
       - "traefik.http.routers.agent-insight-frontend.priority=10"
-      - "traefik.http.services.agent-insight-frontend.loadbalancer.server.port=3400"
+      - "traefik.http.services.agent-insight-frontend.loadbalancer.server.port=80"
       - "traefik.docker.network=proxy"
     # 前端 Nginx /health（不是后端 Actuator）
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3400/health"]
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:80/health"]
       interval: 15s
       timeout: 5s
       retries: 3

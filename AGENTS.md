@@ -30,7 +30,7 @@
 | 服务 | 端口 | 配置位置 |
 |------|------|----------|
 | 后端 API | **8480** | `application.yml: server.port` |
-| 前端 | **3400** | `agent-insight-web/vite.config.ts`；生产 Nginx 同端口 |
+| 前端 | 本机 **3400**；生产 Nginx 容器 **80** | `vite.config.ts`；生产 `nginx.conf` |
 | 前端 Vite proxy | `/api → 8480` | `vite.config.ts` |
 | E2E baseURL | **3400** | `playwright.config.ts` |
 

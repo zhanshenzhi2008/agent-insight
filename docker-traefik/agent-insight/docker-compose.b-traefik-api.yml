@@ -49,7 +49,7 @@ services:
     mem_reservation: ${FE_MEM_RESERVATION:-32m}
     cpus: ${FE_CPUS:-0.25}
     expose:
-      - "3400"
+      - "80"
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -57,10 +57,10 @@ services:
       - "traefik.http.routers.agent-insight-frontend.entrypoints=websecure"
       - "traefik.http.routers.agent-insight-frontend.tls.certresolver=letsencrypt"
       - "traefik.http.routers.agent-insight-frontend.priority=10"
-      - "traefik.http.services.agent-insight-frontend.loadbalancer.server.port=3400"
+      - "traefik.http.services.agent-insight-frontend.loadbalancer.server.port=80"
     # 前端 Nginx /health（非 Spring Actuator）。后端健康见镜像内 /actuator/health:8480
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3400/health"]
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:80/health"]
       interval: 15s
       timeout: 5s
       retries: 3
