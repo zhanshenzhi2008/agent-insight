@@ -29,13 +29,12 @@
 
 | 服务 | 端口 | 配置位置 |
 |------|------|----------|
-| 后端 API | **9280** | `application.yml: server.port` |
-| 前端 dev | **3010** | `agent-insight-web/vite.config.ts` |
-| 前端 Vite proxy | `/api → 9280` | `vite.config.ts` |
-| E2E baseURL | **3010** | `playwright.config.ts` |
+| 后端 API | **8480** | `application.yml: server.port` |
+| 前端 | **3400** | `agent-insight-web/vite.config.ts`；生产 Nginx 同端口 |
+| 前端 Vite proxy | `/api → 8480` | `vite.config.ts` |
+| E2E baseURL | **3400** | `playwright.config.ts` |
 
-> ⚠️ 修改端口必须同步 3 处：vite + playwright + `docs/07-部署文档.md` §2.3。
-> E2E 默认 9280 → 3010 的历史教训已踩过，禁止回滚。
+> 修改端口必须同步 vite、playwright、生产 Nginx/compose，以及部署文档。
 
 ---
 

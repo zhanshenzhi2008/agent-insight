@@ -12,9 +12,9 @@ version: '3.8'
 #   重启:            docker-compose restart
 #   清理:            docker-compose down -v（删除数据卷）
 #
-# 前端访问: http://localhost:80
-# 后端 API: http://localhost:9280
-# Swagger:  http://localhost:9280/doc.html
+# 前端访问: http://localhost:3400
+# 后端 API: http://localhost:8480
+# Swagger:  http://localhost:8480/doc.html
 #
 # ⚠️ 2026-07-03 架构修订：
 #   - `mysql` service 已标记 DEPRECATED，仅供老 Service 兜底
@@ -114,7 +114,7 @@ services:
       - db-net
 
   # ---------------------------------------------------------------------------
-  # 后端服务（Spring Boot 4.1，端口 9280）
+  # 后端服务（Spring Boot 4.1，端口 8480）
   # ---------------------------------------------------------------------------
   agent-insight-backend:
     #image: ghcr.io/${GITHUB_REPOSITORY_OWNER}/agent-insight-backend:latest
@@ -128,9 +128,9 @@ services:
     mem_reservation: ${BE_MEM_RESERVATION:-256m}
     cpus: ${BE_CPUS:-1.0}
     ports:
-      - "${SERVER_PORT:-9280}:9280"
+      - "${SERVER_PORT:-8480}:8480"
     environment:
-      SERVER_PORT: 9280
+      SERVER_PORT: 8480
       # MySQL 配置
       # 主链路连接串由 MYSQL_URL 承载（数据库 + 字符集 + SSL + TZ 全部内嵌）
       # MYSQL_USERNAME / MYSQL_PASSWORD 仍保留作容器初始化参数（上文 mysql 服务环境变量需匹配）
@@ -166,7 +166,7 @@ services:
       redis:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9280/actuator/health"]
+      test: ["CMD", "curl", "-f", "http://localhost:8480/actuator/health"]
       interval: 30s
       timeout: 5s
       retries: 5
@@ -175,7 +175,7 @@ services:
       - db-net
 
   # ---------------------------------------------------------------------------
-  # 前端服务（React + Vite，端口 80）
+  # 前端服务（React + Vite，端口 3400）
   # ---------------------------------------------------------------------------
   agent-insight-frontend:
     #image: ghcr.io/${GITHUB_REPOSITORY_OWNER}/agent-insight-frontend:latest
@@ -190,7 +190,7 @@ services:
     mem_reservation: ${FE_MEM_RESERVATION:-32m}
     cpus: ${FE_CPUS:-0.25}
     ports:
-      - "${WEB_PORT:-80}:80"
+      - "${WEB_PORT:-3400}:3400"
     depends_on:
       - agent-insight-backend
     networks:

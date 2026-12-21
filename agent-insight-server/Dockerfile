@@ -28,7 +28,7 @@ ENV TZ=Asia/Shanghai
 
 COPY --from=builder /app/agent-insight-server/target/*.jar app.jar
 
-EXPOSE 9280
+EXPOSE 8480
 
 # 小机器防 OOM：按容器内存上限吃堆（compose mem_limit 建议 512m~768m）
 # 可用环境变量覆盖：JAVA_OPTS
@@ -36,7 +36,7 @@ ENV JAVA_OPTS="-XX:MaxRAMPercentage=70.0 -XX:InitialRAMPercentage=15.0 -XX:MaxMe
 
 # Spring Boot Actuator（需 spring-boot-starter-actuator；Security 须放行）
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
-    CMD curl -f http://127.0.0.1:9280/actuator/health || exit 1
+    CMD curl -f http://127.0.0.1:8480/actuator/health || exit 1
 
 ENTRYPOINT ["/sbin/tini", "--"]
 

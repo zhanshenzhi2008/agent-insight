@@ -15,14 +15,14 @@ services:
     container_name: agent-insight-backend
     restart: unless-stopped
     expose:
-      - "9280"
+      - "8480"
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
       - "traefik.http.routers.agent-insight-backend.rule=Host(`${API_DOMAIN:?Set API_DOMAIN in .env}`)"
       - "traefik.http.routers.agent-insight-backend.entrypoints=websecure"
       - "traefik.http.routers.agent-insight-backend.tls.certresolver=letsencrypt"
-      - "traefik.http.services.agent-insight-backend.loadbalancer.server.port=9280"
+      - "traefik.http.services.agent-insight-backend.loadbalancer.server.port=8480"
     env_file:
       - .env
     environment:
@@ -31,7 +31,7 @@ services:
       AI_ENABLED: "${AI_ENABLED:-false}"
       INSIGHT_LOG_ROOT: /app/project/data
       INSIGHT_SCRIPT_ROOT: /app/project/data/system/agt
-      SERVER_PORT: 9280
+      SERVER_PORT: 8480
     volumes:
       - ${DATA_ROOT:-/opt/project/agent-insight/data}:/app/project/data
     networks:
@@ -46,17 +46,17 @@ services:
     mem_reservation: ${FE_MEM_RESERVATION:-32m}
     cpus: ${FE_CPUS:-0.25}
     expose:
-      - "80"
+      - "3400"
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
       - "traefik.http.routers.agent-insight-frontend.rule=Host(`${FRONTEND_DOMAIN:?Set FRONTEND_DOMAIN in .env}`)"
       - "traefik.http.routers.agent-insight-frontend.entrypoints=websecure"
       - "traefik.http.routers.agent-insight-frontend.tls.certresolver=letsencrypt"
-      - "traefik.http.services.agent-insight-frontend.loadbalancer.server.port=80"
-    # 前端 Nginx /health（非 Spring Actuator）。后端健康见镜像内 /actuator/health:9280
+      - "traefik.http.services.agent-insight-frontend.loadbalancer.server.port=3400"
+    # 前端 Nginx /health（非 Spring Actuator）。后端健康见镜像内 /actuator/health:8480
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:80/health"]
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3400/health"]
       interval: 15s
       timeout: 5s
       retries: 3

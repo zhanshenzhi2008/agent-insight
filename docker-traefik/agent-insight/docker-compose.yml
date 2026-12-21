@@ -2,8 +2,8 @@
 # Agent Insight — Traefik 部署版 docker-compose.yml（方案 A，推荐）
 # =============================================================================
 # 方案 A 的流量路径：
-#   浏览器 → Traefik:443 → agent-insight-frontend:80
-#                         └→ Nginx /api/* → agent-insight-backend:9280
+#   浏览器 → Traefik:443 → agent-insight-frontend:3400
+#                         └→ Nginx /api/* → agent-insight-backend:8480
 #
 # 前置条件：
 #   - Traefik 已运行并加入 external 网络 proxy；其 web entrypoint 会跳转 HTTPS。
@@ -44,9 +44,9 @@ services:
     mem_reservation: ${BE_MEM_RESERVATION:-256m}
     cpus: ${BE_CPUS:-1.0}
     expose:
-      - "9280"
+      - "8480"
     # 仅供内部访问：没有 Traefik labels，也不加入 proxy。
-    # 前端通过 db-net 中的服务名 agent-insight-backend:9280 访问它。
+    # 前端通过 db-net 中的服务名 agent-insight-backend:8480 访问它。
     env_file:
       - .env
     environment:
@@ -56,7 +56,7 @@ services:
       DOMAIN: "${DOMAIN:-}"
       INSIGHT_LOG_ROOT: /app/project/data
       INSIGHT_SCRIPT_ROOT: /app/project/data/system/agt
-      SERVER_PORT: 9280
+      SERVER_PORT: 8480
     volumes:
       - ${DATA_ROOT:-/opt/project/agent-insight/data}:/app/project/data
     networks:
@@ -70,18 +70,18 @@ services:
     mem_reservation: ${FE_MEM_RESERVATION:-32m}
     cpus: ${FE_CPUS:-0.25}
     expose:
-      - "80"
+      - "3400"
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.agent-insight-frontend.rule=Host(`${DOMAIN:?Set DOMAIN in .env}`)"
       - "traefik.http.routers.agent-insight-frontend.entrypoints=websecure"
       - "traefik.http.routers.agent-insight-frontend.tls.certresolver=letsencrypt"
       - "traefik.http.routers.agent-insight-frontend.priority=10"
-      - "traefik.http.services.agent-insight-frontend.loadbalancer.server.port=80"
+      - "traefik.http.services.agent-insight-frontend.loadbalancer.server.port=3400"
       - "traefik.docker.network=proxy"
     # 前端 Nginx /health（不是后端 Actuator）
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:80/health"]
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3400/health"]
       interval: 15s
       timeout: 5s
       retries: 3
